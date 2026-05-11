@@ -1,102 +1,186 @@
 <script>
-import projectsHeading from '@/components/projects-heading.vue';
-    export default {
-        components: { projectsHeading },
+import projectsHeading from '@/components/projects-heading.vue'
+
+export default {
+  components: { projectsHeading },
+  data() {
+    return {
+      services: [
+        {
+          title: 'Website Development',
+          copy: 'Responsive, fast, visually polished websites tailored to your brand.',
+        },
+        {
+          title: 'Custom Web Applications',
+          copy: 'Dashboards, workflow systems, and tools designed to solve operational challenges.',
+        },
+        {
+          title: 'UI/UX Design',
+          copy: 'Clean, intuitive interfaces that work smoothly across devices.',
+        },
+        {
+          title: 'Maintenance and Support',
+          copy: 'Continuous updates, performance monitoring, and long-term platform care.',
+        },
+        {
+          title: 'API Integration and Automation',
+          copy: 'Third-party service integrations and automation for simpler business processes.',
+        },
+      ],
     }
+  },
+}
 </script>
 
 <template>
-    <div>
-        <projectsHeading title="Once again, you're welcome to Vida Tech" />
-        <h3 class="text-3xl font-semibold leading-snug text-gray-800 mb-3 sub">our services</h3>
-        <P class="para">
-At Vida Tech, we provide dependable, high-quality web development services designed to support business growth and digital efficiency.
-We combine technical expertise with modern design principles to deliver solutions that are secure, scalable, and built to perform. <br><br>
+  <div>
+    <projectsHeading title="Start building with Vida Tech" />
 
-<span class="thick">Website Development:</span> <br>
+    <section class="section-shell contact-layout">
+      <div class="services-panel">
+        <p class="eyebrow">Our services</p>
+        <h2>Dependable web development services designed around growth.</h2>
+        <p class="lead">
+          We combine technical expertise with modern design principles to deliver solutions that are
+          secure, scalable, and built to perform.
+        </p>
 
-We build responsive, fast, and visually polished websites tailored to your brand. Our websites are optimized for performance, accessibility, and long-term reliability.<br><br>
-
-<span class="thick">Custom Web Applications:</span><br>
-
-From business dashboards to workflow systems, we create custom web applications designed to solve real operational challenges and improve productivity.<br><br> 
-
-<span class="thick">UI/UX Design:</span><br>
-
-We design clean, intuitive interfaces that enhance user experience and ensure seamless interaction across all devices.<br><br>
-
-<span class="thick">Website Maintenance & Support:</span><br>
-
-Our team provides continuous updates, performance monitoring, and long-term support to keep your digital platforms running smoothly.<br><br>
-
-<span class="thick">API Integration & Automation:</span><br>
-
-We integrate third-party services and build automation solutions that help businesses simplify processes and work more efficiently.
-        </P>
-        <projectsHeading title="Meet the team" />
-        <div class="div hover:-translate-y-2 hover:scale-105 maind">
-            <div class="subdiv"><img src="../assets/WIN_20251104_15_37_31_Pro.jpg" alt=""></div>
-            <div class="subdiv2">
-                <span class="nam">name:</span><span> Demilade Oyenuga</span>
-                <br>
-                <span class="nam">job:</span><span> web developer</span>
-                <br>
-                <span class="nam">CEO and Founder of Vida Tech</span>
-            </div>
+        <div class="services-list">
+          <article v-for="service in services" :key="service.title">
+            <h3>{{ service.title }}</h3>
+            <p>{{ service.copy }}</p>
+          </article>
         </div>
-    </div>
+      </div>
+
+      <aside class="team-card">
+        <img src="../assets/WIN_20251104_15_37_31_Pro.jpg" alt="Demilade Oyenuga" />
+        <div>
+          <span>Founder</span>
+          <h3>Demilade Oyenuga</h3>
+          <p>Web developer, CEO, and founder of Vida Tech.</p>
+        </div>
+      </aside>
+    </section>
+  </div>
 </template>
 
 <style scoped>
-.div {
-    /* border: 2px solid red; */
-    height: 20rem;
-    width: 25%;
-    border-radius: 12px;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.2);
-    margin-left: 3rem;
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: clamp(1.5rem, 5vw, 3.5rem);
+  align-items: start;
+  padding-bottom: 4rem;
 }
-.div:hover {
-    cursor: pointer;
+
+.services-panel {
+  border: 1px solid var(--brand-line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.82);
+  padding: clamp(1.25rem, 4vw, 2rem);
+  box-shadow: 0 18px 45px rgba(16, 34, 54, 0.08);
 }
-.div .subdiv {
-    /* border: 2px solid blue; */
-    height: 65%;
-    border-radius: 10px 10px 0  0;
+
+.services-panel h2 {
+  color: var(--brand-ink);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.08;
+  margin-top: 0.6rem;
 }
-.div .subdiv2 {
-    /* border: 2px solid gold; */
-    height: 35%;
-    border-radius: 0 0 10px 10px;
-    background-color: #d4d4d4;
-    padding: 1rem;
+
+.lead {
+  color: var(--brand-muted);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.75;
+  max-width: 720px;
+  margin-top: 1rem;
 }
-img {
-    width: 100%;
-    height: 100%;
-    border-radius: 10px 10px 0  0;
+
+.services-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1.5rem;
 }
-.nam {
-    font-weight: 700;
-    color: rgba(200, 50, 50, 1.0);
+
+.services-list article {
+  border-radius: 8px;
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-line);
+  padding: 1rem;
 }
-.nam:last-child {
-    color: black;
+
+.services-list h3 {
+  color: var(--brand-ink);
+  font-size: 1.02rem;
+  font-weight: 900;
 }
-.sub {
-    margin-left: 3rem;
+
+.services-list p {
+  color: var(--brand-muted);
+  font-weight: 600;
+  line-height: 1.6;
+  margin-top: 0.4rem;
 }
-.para {
-    width: 80%;
-    margin-left: 5rem;
-    margin-bottom: 5rem;
+
+.team-card {
+  position: sticky;
+  top: 96px;
+  overflow: hidden;
+  border: 1px solid var(--brand-line);
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 20px 50px rgba(16, 34, 54, 0.1);
 }
-.thick {
-    font-weight: 650;
+
+.team-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
 }
-.maind {
-    margin-bottom: 5rem;
+
+.team-card div {
+  padding: 1.25rem;
+}
+
+.team-card span {
+  color: var(--brand-accent-strong);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.team-card h3 {
+  color: var(--brand-ink);
+  font-size: 1.35rem;
+  font-weight: 900;
+  margin-top: 0.25rem;
+}
+
+.team-card p {
+  color: var(--brand-muted);
+  font-weight: 600;
+  margin-top: 0.4rem;
+}
+
+@media (max-width: 900px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .team-card {
+    position: static;
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 640px) {
+  .services-list {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

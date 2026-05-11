@@ -1,116 +1,262 @@
 <template>
-  <!-- <div class="w-full text-center px-4 md:px-10">
-  <div class="mt-12 flex flex-wrap justify-center gap-6 px-4">
-    <div class="w-full sm:w-[45%] lg:w-[30%] rounded-xl shadow-xl p-6">
-  <div class="container w-full text-center px-4 md:px-10">
-    <div class="some">
-    <img class="img1 h-32 mx-auto max-w-full" src="../assets/PhotoshopExtension_Image.png" alt="">
-    <projectsHeading title="Welcome to Vida Tech" class="bsa" />
-    </div>
-    <p class="text-xl text-gray-700 mb-4 font-medium"> Vida Tech is a corporate web development company dedicated to building reliable, high-performance digital solutions. </p>
-    <div class="div mt-12 flex flex-wrap justify-center gap-6 px-4">
-      <div class="subclass w-full sm:w-[45%] lg:w-[30%] rounded-xl shadow-xl p-6"><img class="img2 w-full h-auto mb-4" src="../assets/download.png" alt=""><p>At vida Tech we offer all kinds of digital services like web development, web design and so on</p></div>
-      <div class="subclass w-full sm:w-[45%] lg:w-[30%] rounded-xl shadow-xl p-6"><img class="img2 w-full h-auto mb-4" src="../assets/down.png" alt=""><p>Learn more about Vida Tech</p><router-link class="router" to="/about">learn more</router-link></div>
-      <div class="subclass w-full sm:w-[45%] lg:w-[30%] rounded-xl shadow-xl p-6"><img class="img2 w-full h-auto mb-4" src="../assets/downn.png" alt=""><p>need anything? contact the team</p><router-link class="router" to="/contact">contact</router-link></div>
-    </div>
+  <div class="hero-wrap">
+    <section class="section-shell hero-section">
+      <div class="hero-copy">
+        <p class="eyebrow">Web development studio</p>
+        <h1>Welcome to Vida Tech</h1>
+        <p>
+          We build reliable, high-performance websites and custom web applications for businesses
+          that need polished digital systems.
+        </p>
+        <div class="hero-actions">
+          <router-link class="primary-link" to="/Contact">Start a project</router-link>
+          <router-link class="secondary-link" to="/projects">View projects</router-link>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Vida Tech workspace preview">
+        <img src="../assets/PhotoshopExtension_Image.png" alt="Vida Tech logo" />
+        <div class="metric-card top">
+          <strong>Responsive</strong>
+          <span>Built for every screen</span>
+        </div>
+        <div class="metric-card bottom">
+          <strong>Scalable</strong>
+          <span>Ready for growth</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell service-grid">
+      <article v-for="service in services" :key="service.title" class="service-card">
+        <img :src="service.image" :alt="service.alt" />
+        <div>
+          <h2>{{ service.title }}</h2>
+          <p>{{ service.copy }}</p>
+          <router-link v-if="service.to" :to="service.to">{{ service.link }}</router-link>
+        </div>
+      </article>
+    </section>
   </div>
-    </div>
-  </div>
-</div> -->
-<div class="w-full text-center px-4 pt-10">
-
-  <div class="flex flex-col items-center gap-4">
-    <img class="h-32 mx-auto max-w-full" src="../assets/PhotoshopExtension_Image.png" alt="">
-    <projectsHeading title="Welcome to Vida Tech" class="bsa" />
-  </div>
-
-  <p class="text-xl text-gray-700 mb-4 font-medium">
-    Vida Tech is a corporate web development company dedicated to building reliable, high-performance digital solutions.
-  </p>
-
-  <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-4">
-
-    <div class="w-full rounded-xl shadow-xl p-6">
-      <img class="w-full h-auto mb-4" src="../assets/download.png" alt="">
-      <p>At Vida Tech we offer all kinds of digital services like web development, web design and so on</p>
-    </div>
-
-    <div class="w-full rounded-xl shadow-xl p-6">
-      <img class="w-full h-auto mb-4" src="../assets/down.png" alt="">
-      <p>Learn more about Vida Tech</p>
-      <router-link class="text-blue-600" to="/about">learn more</router-link>
-    </div>
-
-    <div class="w-full rounded-xl shadow-xl p-6">
-      <img class="w-full h-auto mb-4" src="../assets/downn.png" alt="">
-      <p>Need anything? contact the team</p>
-      <router-link class="text-blue-600" to="/contact">contact</router-link>
-    </div>
-
-  </div>
-</div>
 </template>
 
 <script>
-  export default {
-    
-  }
+import downloadImage from '../assets/download.png'
+import downImage from '../assets/down.png'
+import contactImage from '../assets/downn.png'
+
+export default {
+  data() {
+    return {
+      services: [
+        {
+          title: 'Digital services',
+          copy: 'Websites, web apps, interface design, and support shaped around business goals.',
+          image: downloadImage,
+          alt: 'Digital services illustration',
+        },
+        {
+          title: 'About the studio',
+          copy: 'Learn how Vida Tech approaches dependable, modern delivery from idea to launch.',
+          image: downImage,
+          alt: 'Team planning illustration',
+          to: '/about',
+          link: 'Learn more',
+        },
+        {
+          title: 'Project support',
+          copy: 'Have a website, app, or platform idea? Reach the team and start the conversation.',
+          image: contactImage,
+          alt: 'Contact support illustration',
+          to: '/Contact',
+          link: 'Contact us',
+        },
+      ],
+    }
+  },
+}
 </script>
 
 <style scoped>
-.container {
-  /* position: relative; */
-  /* bottom: 40rem; */
-  /* height: 100vh; */
-  width: 100%;
-  justify-self: center;
-  justify-content: center;
-  text-align: center;
+.hero-wrap {
+  padding-bottom: 2rem;
+}
+
+.hero-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(320px, 0.94fr);
+  gap: clamp(2rem, 6vw, 5rem);
   align-items: center;
-  align-content: center;
-  padding-bottom: 10rem;
-  /* border: 2px solid red ; */
+  min-height: calc(100vh - 76px);
+  padding: 4.5rem 0;
 }
-.img1 {
-  justify-self: center;
-  /* border: 2px solid gold; */
-  height: 10rem;
+
+.hero-copy h1 {
+  color: var(--brand-ink);
+  font-size: clamp(3rem, 7.5vw, 6.2rem);
+  font-weight: 950;
+  line-height: 0.96;
+  max-width: 720px;
+  margin-top: 0.75rem;
 }
-.img2 {
+
+.hero-copy > p:not(.eyebrow) {
+  color: var(--brand-muted);
+  font-size: clamp(1.05rem, 2vw, 1.28rem);
+  font-weight: 600;
+  line-height: 1.7;
+  max-width: 610px;
+  margin-top: 1.3rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 2rem;
+}
+
+.hero-visual {
+  position: relative;
+  min-height: 460px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(14, 124, 134, 0.95), rgba(16, 34, 54, 0.98)),
+    url('../assets/code.jpeg') center / cover;
+  box-shadow: 0 26px 70px rgba(16, 34, 54, 0.2);
+}
+
+.hero-visual::before {
+  content: '';
+  position: absolute;
+  inset: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+}
+
+.hero-visual img {
+  width: min(56%, 260px);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  padding: 1.3rem;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.28);
+}
+
+.metric-card {
+  position: absolute;
+  width: min(210px, 44%);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  padding: 1rem;
+  box-shadow: 0 14px 34px rgba(16, 34, 54, 0.18);
+}
+
+.metric-card.top {
+  top: 2.1rem;
+  right: 2.1rem;
+}
+
+.metric-card.bottom {
+  bottom: 2.1rem;
+  left: 2.1rem;
+}
+
+.metric-card strong {
+  display: block;
+  color: var(--brand-ink);
+  font-weight: 900;
+}
+
+.metric-card span {
+  color: var(--brand-muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.service-card {
+  display: grid;
+  grid-template-rows: 190px 1fr;
+  overflow: hidden;
+  border: 1px solid var(--brand-line);
+  border-radius: 8px;
+  background: var(--brand-surface);
+  box-shadow: 0 18px 45px rgba(16, 34, 54, 0.08);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 50px rgba(16, 34, 54, 0.12);
+}
+
+.service-card img {
   width: 100%;
-  height: 70%;
-  margin-bottom: 2rem;
+  height: 100%;
+  object-fit: cover;
 }
-.div {
-  margin-top: 5rem;
-  /* border: 2px solid red; */
-  /* height: 25rem; */
-  border-radius: 12px;
-  /* display: flex; */
-  /* flex-wrap: wrap; */
-  /* gap: 5%; */
-  align-items: center;
-  justify-content: center;
-  padding: 0 2.5% 0 2.5%;
+
+.service-card div {
+  padding: 1.35rem;
 }
-.subclass {
-  /* border: 2px solid blue; */
-  /* height: 90%; */
-  /* width: 30%; */
-  border-radius: 12px;
-  box-shadow: 2px 2px 10px 10px rgba(0, 0, 0, 0.3);
-  padding: 2rem;
+
+.service-card h2 {
+  color: var(--brand-ink);
+  font-size: 1.2rem;
+  font-weight: 900;
 }
-.subclass:hover {
-  cursor: pointer;
+
+.service-card p {
+  color: var(--brand-muted);
+  font-weight: 600;
+  margin-top: 0.55rem;
 }
-.router {
-  color: blue;
+
+.service-card a {
+  display: inline-flex;
+  color: var(--brand-accent-strong);
+  font-weight: 900;
+  margin-top: 1rem;
 }
-.router:hover {
-  color: rgb(52, 52, 255);
+
+@media (max-width: 900px) {
+  .hero-section {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .hero-visual {
+    min-height: 360px;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
 }
-.router:active {
-  color: red;
+
+@media (max-width: 540px) {
+  .hero-section {
+    padding: 3rem 0 2rem;
+  }
+
+  .hero-visual {
+    min-height: 300px;
+  }
+
+  .metric-card {
+    width: min(185px, 48%);
+    padding: 0.85rem;
+  }
 }
 </style>

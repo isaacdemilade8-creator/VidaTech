@@ -1,25 +1,15 @@
 <script>
-import Grid from '@/components/Grid.vue'
 import hero from '../components/hero.vue'
-// import Navbar from '../components/Navbar.vue'
-    export default {
-  components: { Grid },
-        
-    }
+
+export default {
+  components: { hero },
+}
 </script>
 
 <template>
-    <div>
-        <!-- <router-view> -->
-       <!-- <Navbar /> -->
-       <hero class="hero"/>
-       <!-- <Grid /> -->
-        <!-- </router-view> -->
-    </div>
+  <div>
+    <hero />
+  </div>
 </template>
 
-<style scoped>
-.hero {
-    margin-bottom: 5rem;
-}
-</style>
+<style scoped></style>

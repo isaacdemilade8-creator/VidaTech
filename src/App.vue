@@ -1,18 +1,14 @@
 <script setup lang="ts">
-import LandingPage from './view/landingPage.vue';
-import Navbar from './components/Navbar.vue';
-
+import Navbar from './components/Navbar.vue'
+import Footer from './components/Footer.vue'
 </script>
 
 <template>
-  <div class="bg-gray-400">
-  <main>
-
-    <!-- <LandingPage /> -->
-     <Navbar/>
-    <router-view />
-
-  </main>
-  <Footer />
+  <div class="app-shell">
+    <Navbar />
+    <main>
+      <router-view />
+    </main>
+    <Footer />
   </div>
 </template>
